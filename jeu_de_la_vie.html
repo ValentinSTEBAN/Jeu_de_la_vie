@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu de la vie</title>
+</head>
+<body>
+    <pre id="plateau_affiche"></pre>
+    <button id="b">Valide</button>
+</body>
+</html>
+<script>
+    let plateau = [["O", "X", "X", "X", "X", "X", "X", "X", "X", "X"],
+    ["O", "O", "X", "X", "X", "X", "X", "X", "X", "X"],
+    ["O", "O", "X", "X", "X", "X", "O", "X", "X", "X"],
+    ["X", "X", "X", "X", "X", "X", "O", "X", "X", "X"],
+    ["X", "X", "X", "X", "X", "X", "O", "X", "X", "X"],
+    ["X", "X", "X", "X", "X", "X", "X", "X", "X", "X"],
+    ["X", "X", "X", "X", "X", "X", "X", "X", "X", "X"],
+    ["X", "X", "X", "X", "X", "X", "X", "X", "X", "X"],
+    ["X", "X", "X", "X", "X", "X", "X", "X", "X", "X"],
+    ["X", "X", "X", "X", "X", "X", "X", "X", "X", "X"]]
+
+    const resultat = document.getElementById("plateau_affiche");
+    const bouton = document.getElementById("b");
+
+    function affichage_plateau(plateau){
+        let res = "";
+        for (let pas = 0; pas < plateau.length; pas++) {
+            res += plateau[pas] + "\n";
+        }
+        resultat.textContent = res
+    }
+
+    affichage_plateau(plateau)
+      
+    function play(plateau) {
+        let plateau2 = plateau.map(ligne => [...ligne]);
+        let nb = 0;
+        for (let ligne = 0; ligne < plateau.length; ligne++) {
+            for (let colone = 0; colone < plateau[ligne].length; colone++) {
+                if (plateau[ligne][colone] === "O") {
+                    if (ligne + 1 < plateau.length && plateau[ligne+1][colone] === "O") {
+                        nb += 1;
+                    }
+                    if (ligne - 1 >= 0 && plateau[ligne-1][colone] === "O") {
+                        nb += 1;
+                    }
+                    if (colone + 1 < plateau[ligne].length && plateau[ligne][colone+1] === "O") {
+                        nb += 1;
+                    }
+                    if (colone - 1 >= 0 && plateau[ligne][colone-1] === "O") {
+                        nb += 1;
+                    }
+                    if (ligne + 1 < plateau.length && colone + 1 < plateau[ligne].length && plateau[ligne+1][colone+1] === "O") {
+                        nb += 1;
+                    }
+                    if (ligne - 1 >= 0 && colone + 1 < plateau[ligne].length && plateau[ligne-1][colone+1] === "O") {
+                        nb += 1;
+                    }
+                    if (ligne + 1 < plateau.length && colone - 1 >= 0 && plateau[ligne+1][colone-1] === "O") {
+                        nb += 1;
+                    }
+                    if (ligne - 1 >= 0 && colone - 1 >= 0 && plateau[ligne-1][colone-1] === "O") {
+                        nb += 1;
+                    }
+                    if (nb < 2 || nb > 3) {
+                        plateau2[ligne][colone] = "X";
+                    }
+                }
+                else {
+                    if (ligne + 1 < plateau.length && plateau[ligne+1][colone] === "O") {
+                        nb += 1;
+                    }
+                    if (ligne - 1 >= 0 && plateau[ligne-1][colone] === "O") {
+                        nb += 1;
+                    }
+                    if (colone + 1 < plateau[ligne].length && plateau[ligne][colone+1] === "O") {
+                        nb += 1;
+                    }
+                    if (colone - 1 >= 0 && plateau[ligne][colone-1] === "O") {
+                        nb += 1;
+                    }
+                    if (ligne + 1 < plateau.length && colone + 1 < plateau[ligne].length && plateau[ligne+1][colone+1] === "O") {
+                        nb += 1;
+                    }
+                    if (ligne - 1 >= 0 && colone + 1 < plateau[ligne].length && plateau[ligne-1][colone+1] === "O") {
+                        nb += 1;
+                    }
+                    if (ligne + 1 < plateau.length && colone - 1 >= 0 && plateau[ligne+1][colone-1] === "O") {
+                        nb += 1;
+                    }
+                    if (ligne - 1 >= 0 && colone - 1 >= 0 && plateau[ligne-1][colone-1] === "O") {
+                        nb += 1;
+                    }
+                    if (nb === 3) {
+                        plateau2[ligne][colone] = "O";
+                    }
+                }
+                nb = 0;
+            } 
+        }
+        return plateau2;
+    }
+
+    bouton.addEventListener("click", () => {
+        plateau = play(plateau);
+        affichage_plateau(plateau)
+    });
+</script>
